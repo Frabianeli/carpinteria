@@ -1,9 +1,12 @@
 import { useState, type ChangeEvent, type FormEvent } from "react"
 
-import { Eye, EyeOff, LockKeyhole, Mail, UserRound, CheckCircle2, ArrowLeft, ShieldCheck, KeyRound, Ticket } from 'lucide-react'
+import { Eye, EyeOff, LockKeyhole, Mail, UserRound, CheckCircle2, ArrowLeft, Ticket } from 'lucide-react'
 import { Field } from "./Field"
 import { useNavigate } from "react-router"
+import { CONFIG } from "../config"
 
+
+const URL = CONFIG.API_URL
 
 const initialForm = { name: '', email: '', password: '', confirmPassword: '', code: '' }
 
@@ -20,13 +23,11 @@ type Notice = {
     text: string
 }
 
-const URL = "http://localhost:3000/api"
 
 export const Form = () => {
     const [view, setView] = useState('login')
     const [form, setForm] = useState(initialForm)
     const [showPassword, setShowPassword] = useState(false)
-    const [remember, setRemember] = useState(true)
     const [notice, setNotice] = useState<Notice | null>(null)
     const [errors, setErrors] = useState<FormErrors>({})
 

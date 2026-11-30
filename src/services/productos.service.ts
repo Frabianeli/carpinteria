@@ -8,7 +8,7 @@ export const fetchProductos = async (
         signal?: AbortSignal
     ): Promise<Producto[]> => {
         const url = new URL(API_URL)
-        url.searchParams.append("categoria", idcategoria.toString())
+        url.searchParams.append("categoria", idcategoria.toString() || '1')
         
         const response = await fetch(url, {signal})
         const jsonData: RespuestaProductos = await response.json()
