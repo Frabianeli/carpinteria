@@ -244,60 +244,6 @@ export const Form = () => {
 
 
 
-    
-
-type ApiOptions = RequestInit & {
-  retryOnUnauthorized?: boolean;
-};
-
-const resetJwt = async ( path: string, options: ApiOptions = {}): Promise<Response>  =>{
-  const { retryOnUnauthorized = true, ...requestOptions } = options;
-
-  const sendRequest = () =>
-    fetch(`${URL}${path}`, {
-      ...requestOptions,
-      credentials: 'include',
-    });
-
-  let response = await sendRequest();
-
-  // No renovar si la petición no falló por autenticación.
-  if (response.status !== 401 || !retryOnUnauthorized) {
-    return response;
-  }
-
-  // Solicitar un nuevo access token usando la cookie refreshToken.
-  const refreshResponse = await fetch(`${URL}/auth/refresh-token`, {
-    method: 'POST',
-    credentials: 'include',
-  });
-
-  if (!refreshResponse.ok) {
-    return response;
-  }
-
-  // Repetir la petición original una sola vez.
-  response = await sendRequest();
-
-  return response;
-}
-
-
-// Ejemplo para consultar el usuario autenticado
-
-const getCurrentUser  = async() => {
-  const response = await resetJwt('/auth/me');
-
-  if (!response.ok) {
-    throw new Error('No hay una sesión válida');
-  }
-
-  return response.json();
-}
-
-
-
-
 
   return (
     <section className="relative flex justify-center items-center p-12 overflow-hidden bg-[#101B15]">
