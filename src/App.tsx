@@ -1,30 +1,16 @@
-import { Catalogo } from './home/Catalogo'
-import { Servicios } from './home/Servicios'
-import { Testimonios } from './home/Testimonios'
-import { Contacto } from './home/Contacto'
-import { Nosotros } from './home/Nosotros'
-import { MainFooter } from './layouts/MainFooter'
-import { MainHeader } from './layouts/MainHeader'
+import { RouterProvider } from 'react-router'
+import { routes } from './routes'
+import './App.css'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
-function App() {
+const queryClient = new QueryClient();
 
-  return (
-    <>
-      <MainHeader/>
-
-      <Nosotros />
-
-      <Servicios />
-
-      <Catalogo />
-
-      <Contacto />
-
-      <Testimonios />
-
-      <MainFooter />
-    </>
-  )
+const App = () => {
+    return(
+    <QueryClientProvider  client={queryClient}>
+        <RouterProvider router={routes}/>
+    </QueryClientProvider>
+    )
 }
 
 export default App

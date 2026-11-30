@@ -1,3 +1,4 @@
+import { CONFIG } from "../config";
 
 interface CardProps {
   prod: {
@@ -14,7 +15,7 @@ interface CardProps {
 export const Card = ({ prod }: CardProps) => {
   return (
     <article key={prod.id} className="bg-white border border-lumbert-border rounded overflow-hidden shadow-sm hover:shadow-md transition">
-        <img src={prod.imagen} alt={prod.nombre} className="w-full h-60 object-cover" />
+        <img  src={CONFIG.API_URL + "/" + prod.imagen} alt={prod.nombre} className="w-full h-60 object-cover" />
         <div className="p-5 space-y-2">
         <div className="flex justify-between items-center text-xs">
             <span className="text-lumbert-amber font-bold">{prod.categoria}</span>

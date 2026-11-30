@@ -4,7 +4,7 @@ export const Contacto = () => {
         bg-cover bg-center bg-no-repeat py-20 px-4">
         <div className="bg-[#EEEEE5] max-w-3xl mx-auto text-center p-8 rounded-3xl md:p-14">
             <h2 className="text-2xl md:text-3xl font-medium text-lumbert-amber pb-6 ">¿Tienes un Proyecto en Mente? <br />Contactanos</h2>
-            <form className="flex flex-col gap-4 text-gray-800">
+            <form  onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-4 text-gray-800">
                 <input type="text" placeholder="Nombre" className="py-3 text-sm outline-none border-b border-b-gray-400/60 focus:border-b-black" />
                 <input type="text" placeholder="Apellido" className="py-3 text-sm outline-none border-b border-b-gray-400/60 focus:border-b-black" />
                 <input type="email" placeholder="Correo Electrónico" className="py-3 text-sm outline-none border-b border-b-gray-400/60 focus:border-b-black" />

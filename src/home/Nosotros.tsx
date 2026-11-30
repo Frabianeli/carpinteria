@@ -1,10 +1,11 @@
+import nosotros from '../assets/nosotros/nosotros.jpg'
 
 export const Nosotros = () => {
   return (
     <section id="acercade" className="py-20 px-6 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <img 
-            src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800" 
+            src={nosotros}
             alt="Taller de carpintería" 
             className="rounded-xl shadow-md border-4 border-white"
           />    

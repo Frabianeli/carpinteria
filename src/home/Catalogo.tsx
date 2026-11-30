@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query"
 import { Card } from './Card';
+import { CONFIG } from '../config';
 
 export interface ProductoItem {
   id: string;
@@ -12,21 +13,18 @@ export interface ProductoItem {
   imagen: string;
 }
 
-const API_URL = "https://reneic.alwaysdata.net/productos";
+const API_URL = CONFIG.API_URL + CONFIG.ENDPOINTS.PRODUCTOSALL
 
-const queryClient = new QueryClient()
-
-const CatalogoScreen = () => {
+export const Catalogo = () => {
   const [vistaTabla, setVistaTabla] = useState(false);
 
   const { data = [], isPending} = useQuery<ProductoItem[]>({
     queryKey: ["Productos"],
-    queryFn: () => fetch(API_URL).then(res => res.json())
+    queryFn: () => fetch(API_URL).then(res => res.json()).then(res => res.data)
   })
 
-
   return (
-    <section id="productos" className="py-24 px-6 max-w-7xl mx-auto min-h-[800px]">
+    <section id="productos" className="py-24 px-6 max-w-7xl mx-auto min-h-200">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 border-b border-lumbert-border pb-6">
         <div>
           <span className="text-lumbert-amber font-bold text-xs uppercase tracking-widest">Servicio Web AlwaysData</span>
@@ -70,7 +68,9 @@ const CatalogoScreen = () => {
                 data.map((prod) => (
                   <tr key={prod.id} className=" transition">
                     <td className="p-3">
-                      <img src={prod.imagen} alt={prod.nombre} className="w-16 h-12 object-cover rounded border" />
+                      <img 
+                        src={CONFIG.API_URL + "/" + prod.imagen} 
+                        alt={prod.nombre} className="w-16 h-12 object-cover rounded border" />
                     </td>
                     <td className="p-4 font-bold">{prod.nombre}</td>
                     <td className="p-4 font-bold">{prod.categoria}</td>
@@ -100,10 +100,3 @@ const CatalogoScreen = () => {
 }
 
 
-export const Catalogo = () =>{
-  return(
-    <QueryClientProvider client={queryClient}>
-      <CatalogoScreen/>
-    </QueryClientProvider>
-  )
-}
